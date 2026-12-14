@@ -1,0 +1,50 @@
+/* Enemies. hp, atk [min,max], acc, eva, def, crit, resist (% vs afflictions), immune [statuses], xp, gold [min,max],
+   loot [{item, chance}], tags (e.g. 'quiet', 'beast', 'human'), verb (basic attack word),
+   moves: [{name, w (weight), text ('{foe}' / '{target}'), mult, dmg, status [name,turns,chance], aoe, heal, selfStatus, cd, use(api,foe,target)}].
+   lvl is a rough guide for designers and bleed strength. */
+RPG.addEnemies({
+  gulper_eel: { name: 'Gulper eel', lvl: 1, hp: 14, atk: [2, 4], acc: 0, eva: 2, def: 0, xp: 18, gold: [0, 2], tags: ['beast'], verb: 'bites',
+    loot: [{ item: 'eel_skin', chance: 0.7 }],
+    moves: [{ name: 'Coil', w: 1, text: '{foe} wraps around {target}\'s leg.', mult: 0.8, status: ['weak', 1, 50] }] },
+  eel_mother: { name: 'The Weir-mother', lvl: 3, hp: 40, atk: [3, 6], acc: 1, eva: 1, def: 1, xp: 70, gold: [4, 10], tags: ['beast'], verb: 'snaps at',
+    resist: 20, loot: [{ item: 'eel_skin' }, { item: 'eel_skin' }, { item: 'mire_pearl', chance: 0.5 }],
+    moves: [
+      { name: 'Thrash', w: 2, text: '{foe} thrashes, throwing water and teeth everywhere.', aoe: true, mult: 0.7, cd: 2 },
+      { name: 'Drag under', w: 1, text: '{foe} drags {target} under the weir!', mult: 1.3, status: ['stun', 1, 50], cd: 3 }] },
+  rat_swarm: { name: 'Granary rats', lvl: 1, hp: 10, atk: [1, 3], eva: 3, xp: 10, tags: ['beast'], verb: 'swarms', moves: [{ name: 'Gnaw', w: 1, mult: 0.7, status: ['bleed', 2, 50], text: '{foe} gnaws at {target}.' }] },
+
+  mireling: { name: 'Mireling', lvl: 2, hp: 20, atk: [2, 5], acc: 0, eva: 0, def: 1, xp: 24, gold: [0, 3], tags: ['mire'], verb: 'slaps',
+    loot: [{ item: 'mire_pearl', chance: 0.2 }],
+    moves: [{ name: 'Mud-gulp', w: 1, text: '{foe} spits peat-mud into {target}\'s face.', mult: 0.5, status: ['weak', 2, 70] }] },
+  reed_stalker: { name: 'Reed-stalker', lvl: 2, hp: 18, atk: [3, 6], acc: 2, eva: 3, xp: 28, gold: [0, 0], tags: ['beast'], verb: 'stabs its beak at', crit: 12,
+    moves: [{ name: 'Spear-beak', w: 1, text: '{foe} strikes like a thrown spear.', mult: 1.4, cd: 2 }] },
+  hushmoths: { name: 'Hushmoth swarm', lvl: 2, hp: 15, atk: [1, 3], eva: 4, xp: 22, tags: ['quiet'], verb: 'brushes', immune: ['bleed'],
+    moves: [{ name: 'Dust of forgetting', w: 2, text: 'Grey dust sifts from {foe}. {target} forgets the words to anything.', mult: 0.5, status: ['hushed', 2, 75] }] },
+  bog_hound: { name: 'Bog hound', lvl: 2, hp: 22, atk: [3, 5], acc: 1, eva: 1, xp: 26, gold: [0, 0], tags: ['beast'], verb: 'bites',
+    moves: [{ name: 'Hamstring', w: 1, text: '{foe} goes for {target}\'s legs.', mult: 0.9, status: ['bleed', 3, 60] }] },
+  smuggler: { name: 'Gibbet smuggler', lvl: 2, hp: 22, atk: [3, 6], acc: 1, eva: 1, def: 1, xp: 25, gold: [3, 8], tags: ['human'], verb: 'cuts at',
+    loot: [{ item: 'pitch_flask', chance: 0.3 }, { item: 'fen_brandy', chance: 0.3 }],
+    moves: [{ name: 'Pitch', w: 1, text: '{foe} lobs a flask of burning pitch.', dmg: [4, 7], cd: 3 }] },
+  company_bravo: { name: 'Company bravo', lvl: 3, hp: 28, atk: [3, 7], acc: 2, eva: 1, def: 2, xp: 34, gold: [6, 12], tags: ['human'], verb: 'slashes',
+    loot: [{ item: 'company_cutlass', chance: 0.25 }, { item: 'marsh_salve', chance: 0.4 }],
+    moves: [{ name: 'Lantern-flash', w: 1, text: '{foe} unshutters a bright lantern in {target}\'s eyes.', mult: 0.4, status: ['stun', 1, 45], cd: 3 }] },
+  lantern_wight: { name: 'Lantern-wight', lvl: 3, hp: 24, atk: [3, 6], acc: 2, eva: 3, xp: 36, tags: ['quiet'], verb: 'burns', immune: ['bleed'],
+    moves: [{ name: 'Cold light', w: 1, text: '{foe} flares a cold green light. Everyone\'s shadow goes the wrong way.', aoe: true, mult: 0.6, status: ['hushed', 1, 40], cd: 3 }] },
+
+  drowned_chorister: { name: 'Drowned chorister', lvl: 3, hp: 28, atk: [3, 6], acc: 1, eva: 0, def: 1, xp: 32, gold: [1, 4], tags: ['quiet', 'undead'], verb: 'claws', immune: ['bleed'],
+    loot: [{ item: 'choir_candle', chance: 0.4 }],
+    moves: [{ name: 'Silent hymn', w: 1, text: '{foe} opens its mouth wide. No sound comes out, and {target} feels it in their teeth.', mult: 0.6, status: ['hushed', 2, 60], cd: 2 }] },
+  bell_rats: { name: 'Belfry rats', lvl: 2, hp: 14, atk: [2, 4], eva: 3, xp: 16, tags: ['beast'], verb: 'swarms', moves: [{ name: 'Gnaw', w: 1, mult: 0.7, status: ['bleed', 2, 60], text: '{foe} pours over {target}.' }] },
+  verger: { name: 'The Verger', lvl: 4, hp: 105, atk: [6, 10], acc: 1, eva: 0, def: 2, resist: 25, xp: 110, gold: [10, 20], tags: ['quiet', 'undead'], verb: 'swings the maul at', immune: ['bleed'],
+    loot: [{ item: 'verger_maul' }, { item: 'chapel_key' }],
+    moves: [
+      { name: 'Bell-hammer', w: 2, text: '{foe} brings the maul down like a bell-stroke.', mult: 1.5, status: ['stun', 1, 40], cd: 2 },
+      { name: 'Sweep the aisle', w: 1, text: '{foe} sweeps the maul through the pews.', aoe: true, mult: 0.8, cd: 3 },
+      { name: 'Count the dead', w: 1, text: '{foe} mutters a list of names, and the water around it knits its wounds.', heal: 10, cd: 4 }] },
+  hushed_choirmaster: { name: 'Choirmaster Vell', lvl: 5, hp: 150, atk: [6, 10], acc: 2, eva: 2, def: 2, resist: 35, xp: 200, gold: [20, 35], tags: ['quiet', 'undead'], verb: 'lashes at', immune: ['bleed'],
+    loot: [{ item: 'chapel_cope' }, { item: 'vell_hymnal' }],
+    moves: [
+      { name: 'Conduct the silence', w: 2, text: '{foe} lifts the baton, and every sound in the undercroft stops.', aoe: true, mult: 0.6, status: ['hushed', 2, 65], cd: 3 },
+      { name: 'Unname', w: 2, text: '{foe} whispers {target}\'s name backwards.', mult: 1.3, status: ['weak', 2, 60], cd: 2 },
+      { name: 'Call the choir', w: 1, text: '{foe} beckons. The drowned voices swell, and wounds close on him.', heal: 14, selfStatus: ['ward', 2], cd: 4 }] },
+});
